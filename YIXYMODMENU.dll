@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="YIXYMODMENU/YIXYMODMENU.vcxproj" Id="1240b8cf-b7c4-4a16-be40-1727be604f85" />
+</Solution>
