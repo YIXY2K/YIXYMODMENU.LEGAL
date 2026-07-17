@@ -1,0 +1,143 @@
+using UnityEngine;
+
+public class SimpleMenu : MonoBehaviour
+{
+    private bool showMenu = true;
+    private Rect window = new Rect(20, 20, 250, 250);
+
+    private Color menuColor = new Color(0.5f, 0f, 1f);
+    private bool rainbow;
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F1))
+            showMenu = !showMenu;
+
+        if (rainbow)
+        {
+            menuColor = Color.HSVToRGB((Time.time * 0.2f) % 1f, 1f, 1f);
+        }
+    }
+
+    void OnGUI()
+    {
+        if (!showMenu)
+            return;
+
+        GUI.backgroundColor = menuColor;
+        window = GUI.Window(0, window, DrawWindow, "YIXY2K Menu");
+    }
+
+    void DrawWindow(int id)
+    {
+        GUILayout.Label("FPS: " + Mathf.RoundToInt(1f / Time.deltaTime));
+
+        if (GUILayout.Button("Purple"))
+        {
+            rainbow = false;
+            menuColor = new Color(0.5f, 0f, 1f);
+        }
+
+        if (GUILayout.Button("Orange"))
+        {
+            rainbow = false;
+            menuColor = new Color(1f, 0.5f, 0f);
+        }
+
+        if (GUILayout.Button("Blue"))
+        {
+            rainbow = false;
+            menuColor = Color.blue;
+        }
+
+        if (GUILayout.Button("Rainbow"))
+        {
+            rainbow = true;
+        }
+
+        if (GUILayout.Button("Quit"))
+        {
+            Application.Quit();
+        }
+
+        GUI.DragWindow();
+    }
+}
+using UnityEngine;
+using UnityEngine.UI;
+
+public class MenuUI : MonoBehaviour
+{
+    public Image background;
+    public Text fpsText;
+
+    private bool rainbow;
+
+    void Update()
+    {
+        fpsText.text = $"FPS: {(int)(1f / Time.unscaledDeltaTime)}";
+
+        if (rainbow)
+        {
+            background.color = Color.HSVToRGB(
+                Mathf.PingPong(Time.time * 0.2f, 1f),
+                1f,
+                1f
+            );
+        }
+    }
+
+    public void Purple()
+    {
+        rainbow = false;
+        background.color = new Color(0.5f, 0f, 1f);
+    }
+
+    public void Orange()
+    {
+        rainbow = false;
+        background.color = new Color(1f, 0.5f, 0f);
+    }
+
+    public void Blue()
+    {
+        rainbow = false;
+        background.color = Color.blue;
+    }
+
+    public void Rainbow()
+    {
+        rainbow = true;
+    }
+
+    public void ExitGame()
+    {
+        Application.Quit();
+    }
+}
+using UnityEngine;
+using UnityEngine.XR;
+
+public class MenuToggle : MonoBehaviour
+{
+    public GameObject menu;
+
+    void Update()
+    {
+        InputDevice leftHand = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+
+        if (leftHand.TryGetFeatureValue(CommonUsages.primaryButton, out bool pressed))
+        {
+            menu.SetActive(pressed); // Menu is visible while the button is held
+        }
+    }
+}
+public enum MenuColor
+{
+    Purple,
+    Orange,
+    Blue,
+    Rainbow
+}
+Application.Quit();
+PhotonNetwork.Disconnect();
